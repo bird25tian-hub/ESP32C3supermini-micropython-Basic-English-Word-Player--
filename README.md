@@ -5,8 +5,7 @@ ESP32-C3 Super Mini Basic English Word Player
 1. 核心功能
 
 分类词条与点读播报：按分类读取词表与编号音频（如 0001.wav），屏幕同步显示词条与状态，支持单次播放与重播。
-双键快捷操作：两颗按键即可完成切换词条、切换分类、重播与回退分类，单手即可操作。
-倾听与复现训练（扩展思路）：结合语音朗读与重播，适合把“看词—听音—跟读/复听”串成闭环；若后续扩展听写/听辨或语音提示，可在现有播放与按键状态机上平滑叠加。
+双键快捷操作：两颗按键    A 短按切换下一个单词分类    B 短按下一个单词 长按重复当前单词
 共享 SPI 总线稳健读写：TFT 屏幕与 SD 卡共用 ESP32-C3 Super Mini 的 SPI 总线时，通过片选（CS）隔离、合理控制 SPI 速率与读卡重试，减少 [Errno 5] EIO 报错。
 进度记忆与充电宝自启：自动记录当前分类与词条位置；在 main.py 末尾加入启动保护后，接充电宝上电即可自动运行。
 
@@ -24,7 +23,7 @@ ESP32-C3 Super Mini Basic English Word Player
   3.1.1下载适用于 ESP32-C3 Super Mini 的 MicroPython 固件（ESP32_GENERIC_C3-20260406-v1.28.0.bin）。
    
   3.1.2安装esptool   
-powershell命令中运行
+    powershell命令中运行
 
     pip install esptool
 
@@ -127,8 +126,7 @@ powershell命令中运行
   
   GPIO 8 (或空闲脚) -----+--> [按键B: 词条下一项，显示并播报] --> GND
   
-  （注：GPIO 8 在 ESP32-C3 Super Mini 上连着板载 LED，接按键一般不影响；若你的板子引出了 GPIO 21 且有其他空脚，也可改用空闲脚）
-
+  
   [MAX98357A I2S 功放]
   
   LRC (WS) --------------+--> GPIO 0
