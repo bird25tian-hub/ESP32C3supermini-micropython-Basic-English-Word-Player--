@@ -32,22 +32,33 @@ pip install esptool
 python -m esptool --chip esp32c3 --port COM7 --baud 460800 write-flash -z 0x0 C:\Users\00\Downloads\ESP32_GENERIC_C3-20260406-v1.28.0.bin
 
 （
+
+格式化（Format） Flash
+
+import os, flashbdev
+os.VfsLfs2.mkfs(flashbdev.bdev)
+
+
 查看已经上传的文件：
-Python
+
 import os
 os.listdir()
 
 删除全部文件
+
 import os; [os.remove(f) for f in os.listdir()]
 
 查看main.py内容：
+
 with open('main.py', 'r') as f:
     print(f.read())
 
 读取大的文件 逐行打印：
+
 with open('main.py', 'r') as f:
     for line in f:
         print(line, end='')
+
 ）
 
 
