@@ -21,14 +21,40 @@ ESP32-C3 Super Mini Basic English Word Player
 
 3.1 安装 MicroPython
 
-下载适用于 ESP32-C3 Super Mini 的 MicroPython 固件（.bin）。
-将 ESP32-C3 Super Mini 接上电脑，使用 esptool 擦除并烧录固件：
-esptool.py --chip esp32c3 --port COMx erase_flash
-esptool.py --chip esp32c3 --port COMx write_flash -z 0x0 ESP32_GENERIC_C3-xxx.bin
+  3.1.1下载适用于 ESP32-C3 Super Mini 的 MicroPython 固件（ESP32_GENERIC_C3-20260406-v1.28.0.bin）。
+   
+  3.1.2安装esptool   
+powershell命令中运行
+pip install esptool
+
+  3.1.3写入固件
+
+python -m esptool --chip esp32c3 --port COM7 --baud 460800 write-flash -z 0x0 C:\Users\00\Downloads\ESP32_GENERIC_C3-20260406-v1.28.0.bin
+
+（
+查看已经上传的文件：
+Python
+import os
+os.listdir()
+
+删除全部文件
+import os; [os.remove(f) for f in os.listdir()]
+
+查看main.py内容：
+with open('main.py', 'r') as f:
+    print(f.read())
+
+读取大的文件 逐行打印：
+with open('main.py', 'r') as f:
+    for line in f:
+        print(line, end='')
+）
+
+
 
 3.2 上传代码与词库
 
-使用 MicroPico（VS Code） 将 main.py、sdcard.py、st7735.py、mod_enhancements.py 上传到 ESP32-C3 Super Mini（edge-tts.py 作用是将指定文件夹中的 list.txt 逐行转录成 .wav）。
+使用 MicroPico（VS Code） 将 main.py、sdcard.py、st7735.py、mod_enhancements.py 上传到 ESP32-C3 Super Mini  选择 upload file to board 。（edge-tts.py 作用是将指定文件夹中的 list.txt 逐行转录成 .wav）。
 将解压好的 /dict 文件夹放入 SD 卡根目录（挂载后路径为 /sd/dict），插入卡槽。
 
 3.3 运行与接充电宝自启
