@@ -1,30 +1,43 @@
 # ESP32C3supermini-Basic-English-Word-Player-ESP32C3supermini-MicroPython
 ESP32-C3 Super Mini Basic English Word Player
 基于 ESP32-C3 Super Mini 与 MicroPython 的便携式英语词条学习与语音点读机。支持分类词表浏览、.wav 语音播放、学习进度保存以及接充电宝上电自动运行。
+
 1. 核心功能
+
 分类词条与点读播报：按分类读取词表与编号音频（如 0001.wav），屏幕同步显示词条与状态，支持单次播放与重播。
 双键快捷操作：两颗按键即可完成切换词条、切换分类、重播与回退分类，单手即可操作。
 倾听与复现训练（扩展思路）：结合语音朗读与重播，适合把“看词—听音—跟读/复听”串成闭环；若后续扩展听写/听辨或语音提示，可在现有播放与按键状态机上平滑叠加。
 共享 SPI 总线稳健读写：TFT 屏幕与 SD 卡共用 ESP32-C3 Super Mini 的 SPI 总线时，通过片选（CS）隔离、合理控制 SPI 速率与读卡重试，减少 [Errno 5] EIO 报错。
 进度记忆与充电宝自启：自动记录当前分类与词条位置；在 main.py 末尾加入启动保护后，接充电宝上电即可自动运行。
+
 2. 第一性原理与“英语蒸馏”逻辑
+
 传统英语学习效率低下的核心原因在于同义词冗余与过早引入复杂语法。母语者在日常交流中，80% 以上的表达实际上依赖于极少数高频“算子词”（功能词、核心动词、介词/助词）对基础名词的动态组合。
 本词集基于英国语言学家 Charles Kay Ogden 的 Basic English（基础英语） 理论，构建出“最小闭环语言系统”：
 英语核心引擎：18 个算子动词 + 20 个空间介词 + 800 基础词。
 当前版本说明：现版本单词量不是全部，待后期补满。
+
 3. 安装与使用
+
 3.1 安装 MicroPython
+
 下载适用于 ESP32-C3 Super Mini 的 MicroPython 固件（.bin）。
 将 ESP32-C3 Super Mini 接上电脑，使用 esptool 擦除并烧录固件：
 esptool.py --chip esp32c3 --port COMx erase_flash
 esptool.py --chip esp32c3 --port COMx write_flash -z 0x0 ESP32_GENERIC_C3-xxx.bin
+
 3.2 上传代码与词库
+
 使用 MicroPico（VS Code） 将 main.py、sdcard.py、st7735.py、mod_enhancements.py 上传到 ESP32-C3 Super Mini（edge-tts.py 作用是将指定文件夹中的 list.txt 逐行转录成 .wav）。
 将解压好的 /dict 文件夹放入 SD 卡根目录（挂载后路径为 /sd/dict），插入卡槽。
+
 3.3 运行与接充电宝自启
+
 串口调试：在 REPL 中执行 import main 后调用 main.run()，观察日志与按键响应。
 接充电宝自动运行：在 main.py 最末尾保留 if __name__ == "__main__": 保护循环（捕获异常并短延时恢复），保存上传后拔掉电脑线、接充电宝上电即可自动启动。
+
 4. 接线图（ESP32-C3 Super Mini）
+
                         +---------------------------------------+
                         |        ESP32-C3 Super Mini            |
                         +---------------------------------------+
@@ -58,7 +71,9 @@ esptool.py --chip esp32c3 --port COMx write_flash -z 0x0 ESP32_GENERIC_C3-xxx.bi
   BCLK ------------------+--> GPIO 1
   DIN  ------------------+--> GPIO 2
   MAX98357A 端子 --------+--> 4欧3W 喇叭正/负极
+
 5. 设备列表（ESP32-C3 Super Mini 方案）
+
 主控开发板：ESP32-C3 Super Mini（运行 MicroPython，负责词库读取、界面渲染、按键扫描与 I2S 音频输出）。
 显示屏模块：1.8 英寸 128×160 ST7735 SPI TFT 彩屏（8 针脚，与 SD 卡共用 ESP32-C3 Super Mini 的 SPI(1) 总线）。
 存储模块：Micro SD 卡模块及对应 SD 卡（存放词库目录与 .wav 语音文件，挂接在 ESP32-C3 Super Mini 的 SPI(1) 总线上）。
