@@ -152,3 +152,9 @@ ESP32-C3 Super Mini Basic English Word Player
 控制输入：实体轻触按键 × 2（分别接 ESP32-C3 Super Mini 的按键 GPIO 与 GND，用于切换分类/词条及重播等操作）。
 
 供电设备：USB 5V 电源或便携充电宝（为 ESP32-C3 Super Mini 及外设提供供电，注意共地与电源稳定性）。
+
+
+
+
+https://github.com/user-attachments/assets/e5b9b1ea-945e-4c79-b539-3d713b5ec817
+
