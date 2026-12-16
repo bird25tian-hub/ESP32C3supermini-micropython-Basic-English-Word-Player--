@@ -156,5 +156,15 @@ ESP32-C3 Super Mini Basic English Word Player
 
 
 
+
 https://github.com/user-attachments/assets/e5b9b1ea-945e-4c79-b539-3d713b5ec817
+
+
+
+
+
+
+
+
+
 
